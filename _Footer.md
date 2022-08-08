@@ -1,84 +1,12 @@
 # Vector
-Member functions
-[(constructor)](https://cplusplus.com/reference/vector/vector/vector/)
-Construct vector (public member function )
-[(destructor)](https://cplusplus.com/reference/vector/vector/~vector/)
-Vector destructor (public member function )
-[operator=](https://cplusplus.com/reference/vector/vector/operator=/)
-Assign content (public member function )
+Vectors are sequence containers representing arrays that can change in size.
 
-Iterators:
-[begin](https://cplusplus.com/reference/vector/vector/begin/)
-Return iterator to beginning (public member function )
-[end](https://cplusplus.com/reference/vector/vector/end/)
-Return iterator to end (public member function )
-[rbegin](https://cplusplus.com/reference/vector/vector/rbegin/)
-Return reverse iterator to reverse beginning (public member function )
-[rend](https://cplusplus.com/reference/vector/vector/rend/)
-Return reverse iterator to reverse end (public member function )
-[cbegin ](https://cplusplus.com/reference/vector/vector/cbegin/)
-Return const_iterator to beginning (public member function )
-[cend ](https://cplusplus.com/reference/vector/vector/cend/)
-Return const_iterator to end (public member function )
-[crbegin ](https://cplusplus.com/reference/vector/vector/crbegin/)
-Return const_reverse_iterator to reverse beginning (public member function )
-[crend ](https://cplusplus.com/reference/vector/vector/crend/)
-Return const_reverse_iterator to reverse end (public member function )
+Just like arrays, vectors use contiguous storage locations for their elements, which means that their elements can also be accessed using offsets on regular pointers to its elements, and just as efficiently as in arrays. But unlike arrays, their size can change dynamically, with their storage being handled automatically by the container.
 
-Capacity:
-[size](https://cplusplus.com/reference/vector/vector/size/)
-Return size (public member function )
-[max_size](https://cplusplus.com/reference/vector/vector/max_size/)
-Return maximum size (public member function )
-[resize](https://cplusplus.com/reference/vector/vector/resize/)
-Change size (public member function )
-[capacity](https://cplusplus.com/reference/vector/vector/capacity/)
-Return size of allocated storage capacity (public member function )
-[empty](https://cplusplus.com/reference/vector/vector/empty/)
-Test whether vector is empty (public member function )
-[reserve](https://cplusplus.com/reference/vector/vector/reserve/)
-Request a change in capacity (public member function )
-[shrink_to_fit ](https://cplusplus.com/reference/vector/vector/shrink_to_fit/)
-Shrink to fit (public member function )
+Internally, vectors use a dynamically allocated array to store their elements. This array may need to be reallocated in order to grow in size when new elements are inserted, which implies allocating a new array and moving all elements to it. This is a relatively expensive task in terms of processing time, and thus, vectors do not reallocate each time an element is added to the container.
 
-Element access:
-[operator[]](https://cplusplus.com/reference/vector/vector/operator[]/)
-Access element (public member function )
-[at](https://cplusplus.com/reference/vector/vector/at/)
-Access element (public member function )
-[front](https://cplusplus.com/reference/vector/vector/front/)
-Access first element (public member function )
-[back](https://cplusplus.com/reference/vector/vector/back/)
-Access last element (public member function )
-[data ](https://cplusplus.com/reference/vector/vector/data/)
-Access data (public member function )
+Instead, vector containers may allocate some extra storage to accommodate for possible growth, and thus the container may have an actual [capacity](https://cplusplus.com/vector::capacity) greater than the storage strictly needed to contain its elements (i.e., its [size](https://cplusplus.com/vector::size)). Libraries can implement different strategies for growth to balance between memory usage and reallocations, but in any case, reallocations should only happen at logarithmically growing intervals of [size](https://cplusplus.com/vector::size) so that the insertion of individual elements at the end of the vector can be provided with amortized constant time complexity (see [push_back](https://cplusplus.com/vector::push_back)).
 
-Modifiers:
-[assign](https://cplusplus.com/reference/vector/vector/assign/)
-Assign vector content (public member function )
-[push_back](https://cplusplus.com/reference/vector/vector/push_back/)
-Add element at the end (public member function )
-[pop_back](https://cplusplus.com/reference/vector/vector/pop_back/)
-Delete last element (public member function )
-[insert](https://cplusplus.com/reference/vector/vector/insert/)
-Insert elements (public member function )
-[erase](https://cplusplus.com/reference/vector/vector/erase/)
-Erase elements (public member function )
-[swap](https://cplusplus.com/reference/vector/vector/swap/)
-Swap content (public member function )
-[clear](https://cplusplus.com/reference/vector/vector/clear/)
-Clear content (public member function )
-[emplace ](https://cplusplus.com/reference/vector/vector/emplace/)
-Construct and insert element (public member function )
-[emplace_back ](https://cplusplus.com/reference/vector/vector/emplace_back/)
-Construct and insert element at the end (public member function )
+Therefore, compared to arrays, vectors consume more memory in exchange for the ability to manage storage and grow dynamically in an efficient way.
 
-Allocator:
-[get_allocator](https://cplusplus.com/reference/vector/vector/get_allocator/)
-Get allocator (public member function )
-
-Non-member function overloads
-[relational operators](https://cplusplus.com/reference/vector/vector/operators/)
-Relational operators for vector (function template )
-[swap](https://cplusplus.com/reference/vector/vector/swap-free/)
-Exchange contents of vectors (function template )
+Compared to the other dynamic sequence containers ([deques](https://cplusplus.com/deque), [lists](https://cplusplus.com/list) and [forward_lists](https://cplusplus.com/forward_list)), vectors are very efficient accessing its elements (just like arrays) and relatively efficient adding or removing elements from its [end](https://cplusplus.com/vector::end). For operations that involve inserting or removing elements at positions other than the end, they perform worse than the others, and have less consistent iterators and references than [lists](https://cplusplus.com/list) and [forward_lists](https://cplusplus.com/forward_list).
